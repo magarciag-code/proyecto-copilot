@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blog Técnico</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+    <div class="container" role="main">
+        <header>
+            <div class="brand">
+                <div class="logo">DS</div>
+                <div>
+                    <h1>Estructuras de datos — Blog técnico</h1>
+                    <p class="lead">Artículos breves y prácticos sobre estructuras de datos fundamentales</p>
+                </div>
+            </div>
+        </header>
+        <main>
+            <section class="feed" id="articles" aria-live="polite">
+                <!-- Article 1 -->
+                <article class="card" id="a1">
+                    <div class="meta"><time datetime="2025-11-01">Nov 1, 2025</time><span>•</span></div>
+                    <h2 class="title">Introducción a los Grafos: Nodos, Aristas y Tipos</h2>
+                    <p class="excerpt">Definición de un Grafo. Conceptos clave (Vértices o Nodos, Aristas o Ejes). Tipos
+                        de grafos (Dirigidos, No Dirigidos, Ponderados)..</p>
+                    <div class="tags">
+                        <span class="tag">matrices</span><span class="tag">lista enlazada</span><span
+                            class="tag">actuación</span>
+                    </div>
+                    <div class="controls">
+                        <button class="btn" data-toggle="a1">Leer más</button>
+                        <button class="btn ghost" onclick="copyLink('#a1')">Copiar enlace</button>
+                    </div>
+                    <div class="full" id="a1-full">
+                        <h3>Diferencias clave</h3>
+                        <p>Un grafo es una estructura matemática utilizada para modelar relaciones entre elementos.
+                            Está compuesto por:
+
+                            Un conjunto de vértices (o nodos), que representan objetos.
+
+                            Un conjunto de aristas (o ejes), que representan las conexiones o relaciones entre esos
+                            objetos.
+
+                            Formalmente, un grafo
+                            𝐺
+                            G se define como:
+
+                            𝐺
+                            =
+                            (
+                            𝑉
+                            ,
+                            𝐸
+                            )
+                            G=(V,E)
+
+                            donde:
+
+                            </h4>
+                        <ul>
+                            <li>V es el conjunto de vértices.</li>
+                            <li>𝐸
+                                ⊆
+                                𝑉
+                                ×
+                                𝑉
+                                E⊆V×V es el conjunto de aristas.</li>
+                        </ul>
+                        <h4>grafo no dirigido con 5 nodos</h4>
+                        <img src="assets/grafo.png" alt="">
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="card" id="a2">
+                    <div class="meta"><time datetime="2025-11-10">Nov 23, 2025</time><span>•</span></div>
+                    <h2 class="title">Representación de Grafos</h2>
+                    <p class="excerpt">Explicar las dos (2) formas principales de representar un grafo en la memoria de
+                        una computadora.</p>
+                    <div class="tags">
+                        <span class="tag">árboles</span><span class="tag">Algoritmos</span><span class="tag">árboles
+                            equilibrados</span>
+                    </div>
+                    <div class="controls">
+                        <button class="btn" data-toggle="a2">Leer más</button>
+                        <button class="btn ghost" onclick="copyLink('#a2')">Copiar enlace</button>
+                    </div>
+                    <div class="full" id="a2-full">
+                        <h3>1. Lista de Adyacencia</h3>
+                        <p>Es una representación donde cada nodo almacena una lista de los nodos con los que tiene
+                            conexión.</p>
+                        <h4>Ventajas</h4>
+                        <ul>
+                            <li>Muy eficiente en espacio para grafos dispersos (con pocas aristas).</li>
+                            <li>Solo se almacenan las conexiones que realmente existen.</li>
+                            <li>Fácil de recorrer los vecinos de un nodo.</li>
+                        </ul>
+                        <h4>Desventajas</h4>
+                        <ul>
+                            <li>Consultar si existe una arista concreta puede ser más lento (hay que buscar en la lista
+                                del nodo).</li>
+                        </ul>
+                        <h3>2. Matriz de Adyacencia</h3>
+                        <p>Es una matriz de tamaño n × n (n = número de nodos) donde:</p>
+                        <ul>
+                            <li>1 indica que existe una arista</li>
+                            <li>0 indica que no existe</li>
+                        </ul>
+                        <h4>Ventajas</h4>
+                        <ul>
+                            <li>Consultar si existe una arista es muy rápido: acceso directo O(1).</li>
+                        </ul>
+                        <h4>Desventajas</h4>
+                        <ul>
+                            <li>Consume mucho espacio: siempre usa n × n posiciones, incluso si hay pocas aristas.</li>
+                        </ul>
+                        <h4>representaciones para el mismo grafo</h4>
+                        <img src="assets/76adaa30-f7fe-40ab-9a8b-5f83b10eb783.png" width="300" alt="">
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="card" id="a3">
+                    <div class="meta"><time datetime="2025-11-19">Nov 23, 2025</time><span>•</span></div>
+                    <h2 class="title">Algoritmos Fundamentales de Recorrido</h2>
+                    <p class="excerpt">Explicar dos algoritmos esenciales:</p>
+                    <div class="tags">
+                        <span class="tag">hash</span><span class="tag">bases de datos</span><span
+                            class="tag">actuación</span>
+                    </div>
+                    <div class="controls">
+                        <button class="btn" data-toggle="a3">Leer más</button>
+                        <button class="btn ghost" onclick="copyLink('#a3')">Copiar enlace</button>
+                    </div>
+                    <div class="full" id="a3-full">
+                        <h3>1. Búsqueda en Amplitud (BFS – Breadth-First Search)</h3>
+                        <p>La búsqueda en amplitud recorre un grafo o árbol nivel por nivel.
+                            Primero visita todos los nodos a distancia 1 del origen, luego los de distancia 2, y así
+                            sucesivamente.</p>
+                        <h4>Cómo funciona</h4>
+                        <ol>
+                            <li>Se elige un nodo inicial.</li>
+                            <li>Se encola el nodo.</li>
+                            <li>Mientras la cola no esté vacía: <ul>
+                                    <li>Se desencola un nodo.</li>
+                                    <li>Se visitan todos sus vecinos no visitados.</li>
+                                    <li>Cada vecino se encola.</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        <h4>Características</h4>
+                        <ul>
+                            <li>Utiliza una cola (FIFO).</li>
+                            <li>Encuentra el camino más corto (en número de aristas) en grafos no ponderados.</li>
+                            <li>Recorre en “capas”.</li>
+                        </ul>
+                        <h4>Ejemplo de uso</h4>
+                        <ul>
+                            <li>Rutas más cortas en mapas.</li>
+                            <li>Algoritmos de redes sociales (distancia entre personas).</li>
+                            <li>Búsqueda de soluciones mínimas.</li>
+                        </ul>
+                        <h3>2. Búsqueda en Profundidad (DFS – Depth-First Search)</h3>
+                        <p>La búsqueda en profundidad recorre un grafo o árbol hacia abajo, explorando un camino completo antes de retroceder (backtracking).</p>
+                        <h4>Cómo funciona</h4>
+                        <ul>
+                            <li>Se elige un nodo inicial.</li>
+                            <li>Se visita un vecino y continúas avanzando mientras existan nodos no visitados.</li>
+                            <li>Si llegas a un punto sin salida, retrocedes al nodo anterior.</li>
+                        </ul>
+                        <h4>Características</h4>
+                        <ul>
+                            <li>Utiliza una pila (LIFO) o recursión.</li>
+                            <li>No garantiza el camino más corto.</li>
+                            <li>Explora tan profundo como sea posible.</li>
+                        </ul>
+                        <h4>Ejemplo de uso</h4>
+                        <ul>
+                            <li>Resolver laberintos.</li>
+                            <li>Detección de ciclos en grafos.</li>
+                            <li>Algoritmos de ordenamiento topológico.</li>
+                            <li>Exploración completa de estructuras.</li>
+                        </ul>
+                    </div>
+                </article>
+            </section>
+
+            <aside class="side" id="about">
+                <div class="search" style="margin-bottom:12px">
+                    <label class="small" for="filter">Filtrar artículos</label>
+                    <input id="filter" placeholder="Escribe una etiqueta o palabra" aria-label="Filtrar artículos" />
+                </div>
+                <div style="margin-bottom:12px">
+                    <div class="small" style="margin-bottom:6px"><strong>Acerca de este blog</strong></div>
+                    <div class="small">Breves artículos técnicos centrados en ventajas y desventajas prácticas. Utilice
+                        los controles para expandir artículos o filtrar por palabra clave..</div>
+                </div>
+                <div class="small" style="margin-top:12px">
+                    <strong>Etiquetas</strong>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                        <button class="btn ghost" onclick="applyFilter('arrays')">matrices</button>
+                        <button class="btn ghost" onclick="applyFilter('trees')">árboles</button>
+                        <button class="btn ghost" onclick="applyFilter('hashing')">hash</button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <footer>
+            <div>© Blog de Estructuras de Datos 2025: Demostración minimalista. Contenido de código abierto..</div>
+        </footer>
+    </div>
+</body>
+
+</html>
